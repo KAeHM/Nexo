@@ -66,7 +66,7 @@ else {
     handle("version", () => store.version());
     handle("copyPrompt", (text) => {
       if (typeof text !== "string") throw Error("Texto inválido.");
-      clipboard.writeText(text);
+      return clipboard.writeText(text);
     });
     handle("context", (id) => store.context(id));
     handle("issueEvents", (id) => store.issueEvents(id));

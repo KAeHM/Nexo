@@ -21,9 +21,9 @@ app.once('browser-window-created', (_, win) => {
         (await wait(()=>document.querySelector('[data-do="detail-tab"][data-id="context"]'))).click();
         (await wait(()=>document.querySelector('[data-do="copy-prompt"]'))).click();
       })()`);
-      for(let i=0;i<50 && !clipboard.readText().includes('DEMO-001');i++)
+      for(let i=0;i<50 && !(await clipboard.readText()).includes('DEMO-001');i++)
         await new Promise(resolve => setTimeout(resolve,50));
-      assert.match(clipboard.readText(), /Organizar a primeira entrega/);
+      assert.match(await clipboard.readText(), /Organizar a primeira entrega/);
       assert.equal(BrowserWindow.getAllWindows().length,1);
       console.log('Interface e cópia manual do card verificadas.');
       clearTimeout(timeout);
