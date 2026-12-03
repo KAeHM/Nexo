@@ -1,0 +1,42 @@
+name: Nexo no macOS
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --registry=https://registry.npmjs.org
+      - run: node -e "require('node:assert/strict').equal(process.arch,'${{ matrix.arch }}')"
+      - run: npm test
+      - run: ./node_modules/.bin/electron test/desktop.cjs
+      - run: npm run package:mac
+      - name: Verificar e compactar o aplicativo nativo
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          bundle="$PWD/dist/Nexo-darwin-$ARCH/Nexo.app"
+          codesign --force --deep --sign - "$bundle"
+          codesign --verify --deep --strict "$bundle"
+          NEXO_TEST_RUNTIME="$bundle/Contents/MacOS/Nexo" NEXO_TEST_APP="$bundle/Contents/Resources/app" npm test
+          ditto -c -k --keepParent "$bundle" "dist/Nexo-macOS-$ARCH.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nexo-macOS-${{ matrix.arch }}
+          path: dist/Nexo-macOS-${{ matrix.arch }}.zip
+          if-no-files-found: error

@@ -1,0 +1,63 @@
+#context-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  min-width: 204px;
+  max-width: min(320px, calc(100vw - 12px));
+  max-height: calc(100vh - 12px);
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid #41414d;
+  border-radius: 9px;
+  background: #222229;
+  color: var(--text);
+  box-shadow:
+    0 10px 32px #0007,
+    0 2px 6px #0004;
+}
+#context-menu .menu-caption {
+  padding: 5px 8px 7px;
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#context-menu button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: left;
+}
+#context-menu button > span:not(.stage-icon) {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#context-menu .icon {
+  color: var(--muted);
+}
+#context-menu button:hover:enabled,
+#context-menu button:focus-visible {
+  background: #373641;
+  outline: none;
+}
+#context-menu button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+#context-menu .menu-danger,
+#context-menu .menu-danger .icon {
+  color: #f6a7ac;
+}
+#context-menu hr {
+  margin: 4px 3px;
+  border: 0;
+  border-top: 1px solid #38383f;
+}

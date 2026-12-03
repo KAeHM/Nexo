@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+*.p12
+*.mobileprovision
+.DS_Store

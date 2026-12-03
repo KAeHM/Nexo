@@ -1,0 +1,116 @@
+.task-field {
+  position: relative;
+  flex: 1 0 68px;
+  min-width: 0;
+  color: var(--text);
+  cursor: text;
+}
+.task-field .task-text {
+  min-height: 100%;
+  padding: 5px 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.task-text p {
+  white-space: pre-wrap;
+}
+.task-field.empty-field .task-text::before {
+  content: attr(aria-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted);
+}
+.criteria .task-field {
+  min-height: 52px;
+  margin-top: 5px;
+}
+.task-text img {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  max-height: 230px;
+  border-radius: 6px;
+}
+.task-text .ProseMirror-selectednode {
+  outline: 2px solid var(--purple);
+}
+.task-text img.ProseMirror-separator {
+  display: inline !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+.task-text .ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  width: 18px;
+  border-top: 1px solid currentColor;
+}
+.task-text.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}
+.task-text pre {
+  white-space: pre-wrap;
+}
+.task-text hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1em 0;
+}
+.slash-menu {
+  position: fixed;
+  z-index: 150;
+  width: min(242px, calc(100vw - 16px));
+  max-height: min(268px, 42vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  background: #29282f;
+  border: 1px solid #46424f;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px #08070b66;
+  animation: slash-appear 100ms ease-out;
+}
+.slash-menu [role="option"] {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.slash-menu [aria-selected="true"] {
+  background: #3c3748;
+}
+.slash-menu [role="option"] > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  height: 26px;
+  border: 1px solid #4a4652;
+  border-radius: 5px;
+  color: #d8cfe7;
+  font-size: 13px;
+  font-weight: 600;
+}
+@keyframes slash-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slash-menu {
+    animation: none;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "nexo-local",
+  "productName": "Nexo",
+  "version": "0.16.0",
+  "description": "Board local de projetos e tarefas integrado ao Codex",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/integration.test.cjs",
+    "package:mac": "node scripts/package-mac.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "@electron/packager": "20.3.1"
+  },
+  "private": true
+}

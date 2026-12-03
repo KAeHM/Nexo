@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: nexo-image: https:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Nexo</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./workspace.css" />
+    <link rel="stylesheet" href="./central.css" />
+    <link rel="stylesheet" href="./editor.css" />
+    <link rel="stylesheet" href="./archive.css" />
+    <link rel="stylesheet" href="./context-menu.css" />
+    <link rel="stylesheet" href="./rich-content.css" />
+    <link rel="stylesheet" href="./task-editor.css" />
+    <link rel="stylesheet" href="./activity.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="overlays"></div>
+    <dialog id="image-viewer" aria-label="Visualizar imagem"><header><span></span><button type="button" aria-label="Fechar imagem">×</button></header><img alt=""></dialog>
+    <div id="context-menu" popover="auto" role="menu"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="./icons.js"></script>
+    <script src="./app.js"></script>
+    <script src="./pickers.js"></script>
+    <script src="./vendor/markdown-it.min.js"></script>
+    <script src="./rich-content.js"></script>
+    <script src="./vendor/tiptap.js"></script>
+    <script src="./task-editor.js"></script>
+    <script src="./issues.js"></script>
+    <script src="./activity.js"></script>
+    <script src="./groups.js"></script>
+    <script src="./central.js"></script>
+    <script src="./archive.js"></script>
+    <script src="./context-menu.js"></script>
+    <script src="./controls.js"></script>
+  </body>
+</html>
